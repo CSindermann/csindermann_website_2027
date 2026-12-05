@@ -35,7 +35,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family:
-    "Roboto", Arial, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Outfit", Arial, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
@@ -770,8 +770,11 @@ h4 {
 }
 
 .social-links a::after {
-  content: "->";
+  content: "↗";
+  content: "↗" / "";
   color: var(--aqua-deep);
+  font-size: 1.15em;
+  line-height: 1;
 }
 
 .social-links a:hover {
