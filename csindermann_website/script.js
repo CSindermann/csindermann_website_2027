@@ -133,7 +133,8 @@ const createPublicationCard = (publication) => {
 const renderPublications = (publications) => {
   const searchTerm = publicationSearch?.value.trim().toLowerCase() || "";
   const selectedYear = publicationYear?.value || "";
-  const filtered = publications.filter((publication) => {
+  const candidates = searchTerm || selectedYear ? publications : publications.slice(0, 5);
+  const filtered = candidates.filter((publication) => {
     const haystack = [
       publication.title,
       publication.authors,
