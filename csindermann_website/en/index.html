@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Prof. Dr. Cornelia Sindermann | Research and Publications</title>
+    <title>Prof. Dr. Cornelia Sindermann | Researcher &amp; Speaker</title>
     <meta
       name="description"
       content="Prof. Dr. Cornelia Sindermann investigates person-environment interactions in online contexts with a focus on how digital technologies impact political opinion formation and behaviors."
     >
-    <meta property="og:title" content="Prof. Dr. Cornelia Sindermann">
+    <meta property="og:title" content="Prof. Dr. Cornelia Sindermann | Researcher &amp; Speaker">
     <meta
       property="og:description"
       content="Research, academic CV, publications, speaking topics, and contact information."
@@ -20,12 +20,6 @@
     <link rel="alternate" hreflang="de" href="https://www.c-sindermann.com/de/">
     <link rel="alternate" hreflang="x-default" href="https://www.c-sindermann.com/">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..900&amp;display=swap"
-      rel="stylesheet"
-    >
     <link rel="stylesheet" href="../styles.css">
   </head>
   <body>
@@ -34,15 +28,16 @@
     <header class="site-header" data-header>
       <a class="brand" href="#home" aria-label="Prof. Dr. Cornelia Sindermann home">
         <span class="brand-mark" aria-hidden="true">CS</span>
-        <span>C-Sindermann</span>
+        <span>Cornelia Sindermann</span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="#home">Home</a>
-        <a href="#research">Research interests</a>
-        <a href="#cv">Academic CV</a>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#speaker">Talks</a>
+        <a href="#media">Media and Appearances</a>
         <a href="#publications">Publications</a>
-        <a href="#speaker">Speaker</a>
+        <a href="#cv">Academic CV</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -63,41 +58,51 @@
 
     <main id="main">
       <section class="hero section-dark" id="home" aria-labelledby="home-title">
-        <img
-          class="hero-photo"
-          src="../assets/cornelia-sindermann-portrait.jpg"
-          alt="Portrait of Prof. Dr. Cornelia Sindermann"
-        >
-        <div class="hero-overlay"></div>
         <div class="hero-inner">
-          <p class="eyebrow">Digital Psychology | Individual Differences | Political Psychology | Psychological Assessment </p>
-          <h1 id="home-title">Prof. Dr. Cornelia Sindermann</h1>
-          <p class="hero-lede">
-            I study how digital technologies, such as online platforms, recommender systems, and AI, shape how individuals process information like news and form political views and behaviors.
-          </p>
-          <div class="hero-actions" aria-label="Primary links">
-            <a class="button button-primary" href="#research">Explore research</a>
-            <a class="button button-secondary" href="#speaker">Speaker profile</a>
+          <div class="hero-copy">
+            <p class="hero-name">Prof. Dr. Cornelia Sindermann</p>
+            <p class="hero-roles">Professor · Speaker</p>
+            <h1 id="home-title">Information consumption in the digital age</h1>
+            <p class="hero-lede">Research and talks on news, social media, algorithms, AI, public discourse, and democracy.</p>
+            <div class="hero-actions">
+              <a class="button button-secondary" href="#research">Explore research</a>
+              <a class="button button-secondary" href="#speaker">Talks &amp; Media</a>
+            </div>
           </div>
+          <img
+            class="hero-photo"
+            src="../assets/cornelia-sindermann-startseite.webp"
+            alt="Portrait of Prof. Dr. Cornelia Sindermann"
+            width="1200"
+            height="1801"
+            fetchpriority="high"
+          >
         </div>
       </section>
 
-      <section class="intro-band" aria-label="Current appointments">
-        <div class="intro-grid">
-          <p>
-            <strong>Professor</strong> for Psychological Assessment, Differential Psychology, and Psychological Methods at Charlotte
-            Fresenius Hochschule - University of Psychology, Heidelberg.
-          </p>
-          <p>
-            <strong>Independent Research Group Leader</strong> of the Computational
-            Digital Psychology Team at the University of Stuttgart.
-          </p>
-        </div>
-      </section>
-
-      <section class="section" id="research" aria-labelledby="research-title">
+      <section class="section section-muted" id="about" aria-labelledby="about-title">
         <div class="section-heading">
-          <p class="eyebrow">Research interests</p>
+          <h2 id="about-title">About</h2>
+        </div>
+        <div class="content-grid">
+          <div class="prose">
+            <p>I’m a professor of psychology at Charlotte Fresenius Hochschule in Heidelberg and lead the Computational Digital Psychology research group at the University of Stuttgart. I earned my doctorate in psychology at Ulm University and went on to conduct postdoctoral research there.</p>
+            <p>Today I study why different people evaluate the same information differently online and how this affects the way they form their (political) opinions. Through my talks, I make this research accessible to a wider audience. I’m interested in how people form opinions online partly because the way we arrive at our views and opinions also shapes how we discuss disagreements and make democratic decisions.</p>
+          </div>
+          <img
+            class="about-photo"
+            src="../assets/cornelia-sindermann-ueber-mich.webp"
+            alt="Portrait of Prof. Dr. Cornelia Sindermann"
+            width="1536"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+      </section>
+
+      <section class="section section-light" id="research" aria-labelledby="research-title">
+        <div class="section-heading">
           <h2 id="research-title">Person-Environment Interactions in Online Contexts</h2>
         </div>
 
@@ -130,22 +135,18 @@
 
           <div class="research-cards" aria-label="Research themes">
             <article class="theme-card">
-              <span class="theme-number">01</span>
               <h3>Online Information Environments</h3>
               <p>Social media, generative AI, disinformation, recommender systems, echo chambers, and filter bubbles.</p>
             </article>
             <article class="theme-card">
-              <span class="theme-number">02</span>
               <h3>Political Cognition</h3>
               <p>Confirmation biases, politically motivated reasoning, dual-process-models of cognition.</p>
             </article>
             <article class="theme-card">
-              <span class="theme-number">03</span>
               <h3>The Construct of "Political Ideology"</h3>
               <p>Conceptualization and valid assessment of political ideology, political views, and related concepts.</p>
             </article>
             <article class="theme-card">
-              <span class="theme-number">04</span>
               <h3>Inter- and Transdisciplinary Multi-Methodological Science</h3>
               <p>Experiments, surveys, tests, digital trace data, machine learning, reviews, and meta-analyses.</p>
             </article>
@@ -157,9 +158,179 @@
         </div>
       </section>
 
-      <section class="section section-muted" id="cv" aria-labelledby="cv-title">
+      <section class="section section-dark speaker-section" id="speaker" aria-labelledby="speaker-title">
         <div class="section-heading">
-          <p class="eyebrow">Academic CV</p>
+          <h2 id="speaker-title">Talks on Digitalization, Cognition, and Democracy</h2>
+        </div>
+
+        <div class="speaker-grid">
+          <div class="speaker-copy">
+            <p>
+              I am available for keynote talks, invited research lectures, panels,
+              workshops, interviews, and media background conversations on how digital
+              technologies shape information processing, political views, and
+              behaviors.
+            </p>
+            <a class="button button-secondary" href="mailto:contact@c-sindermann.com">Invite me to speak</a>
+          </div>
+
+          <div class="topic-list" aria-label="Speaker topics">
+            <article>
+              <h3>Filter bubbles, echo chambers, and more: How recommendation algorithms influence our worldviews</h3>
+              <p>What we really know about how online recommender systems impact political views and behaviors.</p>
+            </article>
+            <article>
+              <h3>Large language models and political opinion formation</h3>
+              <p>How large language models may change political conversation, persuasion, and discourse - and its consequences.</p>
+            </article>
+            <article>
+              <h3>(Virtual) political influencers: Who and what shape our opinions on social media?</h3>
+              <p>How human and AI-controlled political influencers impact political views of their followers.</p>
+            </article>
+            <article>
+              <h3>Disinformation and fake news: Who believes them and why?</h3>
+              <p>Psychological mechanisms behind susceptibility, resistance, and downstream effects of disinformation.</p>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="media" aria-labelledby="media-title">
+        <div class="section-heading">
+          <h2 id="media-title">Media and Appearances</h2>
+        </div>
+        <ul class="media-list">
+          <li>
+            <p class="media-meta">Interview · SWR Aktuell</p>
+            <h3>
+              <a href="https://www.swr.de/swraktuell/baden-wuerttemberg/stuttgart/interview-nachrichten-digitale-medien-konsum-cornelia-sindermann-100.html" hreflang="de" target="_blank" rel="noopener">Doomscrolling, push notifications, and AI</a>
+            </h3>
+          </li>
+          <li>
+            <p class="media-meta">Interview · Stuttgarter Zeitung</p>
+            <h3>
+              <a href="https://www.stuttgarter-zeitung.de/lokales/stuttgart/interview-auszeiten-vom-nachrichtengeschehen-koennen-entlasten-79418926.html" hreflang="de" target="_blank" rel="noopener">Taking breaks from the news can ease the strain</a>
+            </h3>
+          </li>
+          <li>
+            <p class="media-meta">Podcast · Made in Science</p>
+            <h3>
+              <a href="https://www.iris.uni-stuttgart.de/news/Social-media-is-both-cure-and-curse---Made-in-Science-Podcast-Episode-53/" target="_blank" rel="noopener">Social media is both cure and curse</a>
+            </h3>
+          </li>
+          <li>
+            <p class="media-meta">Radio · radio.mikrowelle</p>
+            <h3>
+              <a href="https://www.podcast.de/episode/678863173/die-freitagsreporter-fake-news-folge-1" hreflang="de" target="_blank" rel="noopener">The Freitagsreporter talk about fake news</a>
+            </h3>
+          </li>
+          <li>
+            <p class="media-meta">Talk · IRIS Coffee Chat</p>
+            <h3>
+              <a href="https://www.iris.uni-stuttgart.de/event/IRIS-Coffee-Chat--Online-information-consumption-and-political-opinion-formation-from-a-psychological-perspective/" target="_blank" rel="noopener">Online news consumption and political opinion formation</a>
+            </h3>
+          </li>
+          <li>
+            <p class="media-meta">Talk · Tag der Industriekommunikation 2023</p>
+            <h3>
+              <a href="https://bvik.org/tik-2023/" hreflang="de" target="_blank" rel="noopener">Digital footprints and data-driven marketing</a>
+            </h3>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section section-light" id="publications" aria-labelledby="publications-title">
+        <div class="section-heading section-heading-row">
+          <div>
+            <h2 id="publications-title">Publications</h2>
+          </div>
+          <a
+            class="text-link"
+            href="https://scholar.google.com/citations?user=ymA6CQMAAAAJ&hl=de&oi=ao"
+            target="_blank"
+            rel="noopener"
+          >
+            Google Scholar
+          </a>
+        </div>
+
+        <div class="metrics" aria-label="Publication metrics from Google Scholar">
+          <div><strong data-metric="publicationCount">143</strong><span>Scholar entries</span></div>
+          <div><strong data-metric="citationsAll">6,888</strong><span>Citations</span></div>
+          <div><strong data-metric="hIndexAll">41</strong><span>H-index</span></div>
+          <div><strong data-metric="i10IndexAll">71</strong><span>i10-index</span></div>
+        </div>
+
+        <div class="publication-tools" aria-label="Publication filters">
+          <label>
+            <span>Search</span>
+            <input id="publication-search" type="search" placeholder="Title, author, or journal">
+          </label>
+          <label>
+            <span>Year</span>
+            <select id="publication-year">
+              <option value="">All years</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="publication-meta" id="publication-meta">
+          Data source: Google Scholar. Last refreshed: 2026-12-22.
+        </p>
+        <p class="publication-count" id="publication-count">Selected publications</p>
+        <div class="publication-list" id="publication-list" aria-live="polite">
+          <article class="publication">
+            <div class="publication-meta-line">
+              <span>2026</span>
+            </div>
+            <h3>Generative KI und demokratische Meinungsbildung: Risiken verzerrter Informationsvermittlung und Informationsverarbeitung</h3>
+            <p>JB Schmitt, N Brandenstein, G Neubaum, C Sindermann</p>
+            <p>PsychArchives, 2026</p>
+            <a href="https://www.psycharchives.org/en/item/ce45818c-29d4-4ebf-9888-7eb2a89d5fce" target="_blank" rel="noopener">Open publication</a>
+          </article>
+          <article class="publication">
+            <div class="publication-meta-line">
+              <span>2026</span>
+              <span>2 citations</span>
+            </div>
+            <h3>In search of vivid deliberation or reinforcing echo? A three-study project on the psychological basis of individuals’ selective exposure and selective avoidance tendencies in political conversations with ChatGPT</h3>
+            <p>J Thiele, C Sindermann</p>
+            <p>Computers in Human Behavior Reports, 101137, 2026</p>
+            <a href="https://www.sciencedirect.com/science/article/pii/S2451958826002113" target="_blank" rel="noopener">Open publication</a>
+          </article>
+          <article class="publication">
+            <div class="publication-meta-line">
+              <span>2024</span>
+              <span>4 citations</span>
+            </div>
+            <h3>The revenue model of mainstream online social networks and potential alternatives: A scenario-based evaluation by German adolescents and adults</h3>
+            <p>C Sindermann, N Löchner, R Heinzelmann, C Montag, RW Scholz</p>
+            <p>Technology in Society 77, 102569, 2024</p>
+            <a href="https://www.sciencedirect.com/science/article/pii/S0160791X24001179" target="_blank" rel="noopener">Open publication</a>
+          </article>
+          <article class="publication">
+            <div class="publication-meta-line">
+              <span>2024</span>
+              <span>1 citations</span>
+            </div>
+            <h3>Uncovering latent profiles of political news consumers and their associations with political views and their extremity</h3>
+            <p>C Sindermann</p>
+            <p>Discover Psychology 4 (1), 207, 2024</p>
+            <a href="https://link.springer.com/article/10.1007/s44202-024-00315-2" target="_blank" rel="noopener">Open publication</a>
+          </article>
+        </div>
+
+        <noscript>
+          <p class="publication-meta">
+            JavaScript is required to render the full local publication data file.
+            The Google Scholar profile remains available through the link above.
+          </p>
+        </noscript>
+      </section>
+
+      <section class="section section-dark" id="cv" aria-labelledby="cv-title">
+        <div class="section-heading">
           <h2 id="cv-title">Academic Experience and Expertise</h2>
         </div>
 
@@ -287,7 +458,7 @@
                 profiles of news consumers, 9,935 EUR, 2022-07 - 2022-12.
               </li>
               <li>
-                Additional funding via DAAD travel and postdoctoral research funding, 
+                Additional funding via DAAD travel and postdoctoral research funding,
                 teaching bonus at Ulm University, and doctoral scholarship from the Studienstiftung
                 des Deutschen Volkes.
               </li>
@@ -355,118 +526,15 @@
         </div>
       </section>
 
-      <section class="section" id="publications" aria-labelledby="publications-title">
-        <div class="section-heading section-heading-row">
-          <div>
-            <p class="eyebrow">Publications</p>
-            <h2 id="publications-title">Publications</h2>
-          </div>
-          <a
-            class="text-link"
-            href="https://scholar.google.com/citations?user=ymA6CQMAAAAJ&hl=de&oi=ao"
-            target="_blank"
-            rel="noopener"
-          >
-            Google Scholar
-          </a>
-        </div>
-
-        <div class="metrics" aria-label="Publication metrics from Google Scholar">
-          <div><strong data-metric="publicationCount">143</strong><span>Scholar entries</span></div>
-          <div><strong data-metric="citationsAll">6,781</strong><span>Citations</span></div>
-          <div><strong data-metric="hIndexAll">40</strong><span>H-index</span></div>
-          <div><strong data-metric="i10IndexAll">70</strong><span>i10-index</span></div>
-        </div>
-
-        <div class="publication-tools" aria-label="Publication filters">
-          <label>
-            <span>Search</span>
-            <input id="publication-search" type="search" placeholder="Title, author, or journal">
-          </label>
-          <label>
-            <span>Year</span>
-            <select id="publication-year">
-              <option value="">All years</option>
-            </select>
-          </label>
-        </div>
-
-        <p class="publication-meta" id="publication-meta">
-          Data source: Google Scholar. Last refreshed: 2026-12-05.
-        </p>
-        <p class="publication-count" id="publication-count">Loading publications.</p>
-
-        <div class="publication-list" id="publication-list" aria-live="polite">
-          <article class="publication">
-            <p class="publication-year">2026</p>
-            <h3>Analyzing the Interest in Digital Wellbeing Services: Are People More Willing to Pay for Them on Social Network Sites or Messaging Platforms?</h3>
-            <p>S Alshakhsi, A Babiker, D Al-Thani, C Sindermann, C Montag, R Ali</p>
-            <p>Proceedings of the 2026 European Conference on Cognitive Ergonomics, 105-110, 2026</p>
-          </article>
-        </div>
-
-        <noscript>
-          <p class="publication-meta">
-            JavaScript is required to render the full local publication data file.
-            The Google Scholar profile remains available through the link above.
-          </p>
-        </noscript>
-      </section>
-
-      <section class="section section-dark speaker-section" id="speaker" aria-labelledby="speaker-title">
+      <section class="section section-muted" id="contact" aria-labelledby="contact-title">
         <div class="section-heading">
-          <p class="eyebrow">Speaker</p>
-          <h2 id="speaker-title">Talks on Digitalization, Cognition, and Democracy</h2>
-        </div>
-
-        <div class="speaker-grid">
-          <div class="speaker-copy">
-            <p>
-              I am available for keynote talks, invited research lectures, panels,
-              workshops, interviews, and media background conversations on how digital
-              technologies shape information processing, political views, and
-              behaviors.
-            </p>
-            <a class="button button-secondary" href="#contact">Invite me to speak</a>
-          </div>
-
-          <div class="topic-list" aria-label="Speaker topics">
-            <article>
-              <h3>Filter Bubbles and Echo Chambers</h3>
-              <p>What we really know about how online recommender systems impact political views and behaviors.</p>
-            </article>
-            <article>
-              <h3>LLMs and Political Discourse</h3>
-              <p>How large language models may change political conversation, persuasion, and discourse - and its consequences.</p>
-            </article>
-            <article>
-              <h3>Social Media (Virtual) Political Influencers</h3>
-              <p>How human and AI-controlled political influencers impact political views of their followers.</p>
-            </article>
-            <article>
-              <h3>Disinformation and Fake News</h3>
-              <p>Psychological mechanisms behind susceptibility, resistance, and downstream effects of disinformation.</p>
-            </article>
-
-          </div>
-        </div>
-      </section>
-
-      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="section-heading">
-          <p class="eyebrow">Contact</p>
           <h2 id="contact-title">Get in Touch</h2>
         </div>
 
         <div class="contact-grid">
           <div>
-            <p class="contact-lede">
-              For research collaborations, speaking invitations, media requests,
-              or academic correspondence, please use this email address:
-            </p>
-            <p>
-            <b>contact[at]c-sindermann.com</b>
-            </p>
+            <p class="contact-lede">You can reach me by email for research collaborations, speaking invitations, media enquiries, or academic correspondence.</p>
+            <a class="email-link" href="mailto:contact@c-sindermann.com">contact[at]c-sindermann.com</a>
           </div>
 
           <div class="social-links" aria-label="Social media links">
@@ -499,7 +567,7 @@
 
     <footer class="site-footer">
       <p>Prof. Dr. Cornelia Sindermann</p>
-      <p>contact[at]c-sindermann.com</p>
+      <p><a href="privacy.html">Privacy Notice</a></p>
     </footer>
 
     <script src="../script.js" data-publications-url="../data/publications.json" data-language="en"></script>

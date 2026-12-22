@@ -16,6 +16,8 @@ const strings = {
     citations: "citations",
     venueMissing: "Venue not listed on Google Scholar",
     scholarRecord: "Google Scholar record",
+    publicationLink: "Open publication",
+    selectedPublications: "Selected publications",
     noMatches: "No publications match the current filter.",
     showing: (visible, total, format) => `Showing ${format.format(visible)} of ${format.format(total)} publications.`,
     source: (date) => `Data source: Google Scholar. Last refreshed: ${date}.`,
@@ -26,6 +28,8 @@ const strings = {
     citations: "Zitationen",
     venueMissing: "Publikationsort nicht bei Google Scholar gelistet",
     scholarRecord: "Google-Scholar-Eintrag",
+    publicationLink: "Publikation öffnen",
+    selectedPublications: "Ausgewählte Publikationen",
     noMatches: "Keine Publikationen entsprechen dem aktuellen Filter.",
     showing: (visible, total, format) => `${format.format(visible)} von ${format.format(total)} Publikationen werden angezeigt.`,
     source: (date) => `Datenquelle: Google Scholar. Zuletzt aktualisiert: ${date}.`,
@@ -77,6 +81,22 @@ const observer = new IntersectionObserver(
 
 sections.forEach((section) => observer.observe(section));
 
+const featuredPublicationDetails = new Map([
+  ["ymA6CQMAAAAJ:eJXPG6dFmWUC", {
+    sourceUrl: "https://www.psycharchives.org/en/item/ce45818c-29d4-4ebf-9888-7eb2a89d5fce",
+  }],
+  ["ymA6CQMAAAAJ:4fKUyHm3Qg0C", {
+    sourceUrl: "https://www.sciencedirect.com/science/article/pii/S2451958826002113",
+    title: "In search of vivid deliberation or reinforcing echo? A three-study project on the psychological basis of individuals’ selective exposure and selective avoidance tendencies in political conversations with ChatGPT",
+  }],
+  ["ymA6CQMAAAAJ:p2g8aNsByqUC", {
+    sourceUrl: "https://www.sciencedirect.com/science/article/pii/S0160791X24001179",
+  }],
+  ["ymA6CQMAAAAJ:08ZZubdj9fEC", {
+    sourceUrl: "https://link.springer.com/article/10.1007/s44202-024-00315-2",
+  }],
+]);
+
 const publicationList = document.querySelector("#publication-list");
 const publicationCount = document.querySelector("#publication-count");
 const publicationMeta = document.querySelector("#publication-meta");
@@ -118,22 +138,24 @@ const createPublicationCard = (publication) => {
 
   article.append(meta, title, authors, venue);
 
-  if (publication.url) {
+  const publicationUrl = publication.sourceUrl || publication.url;
+  if (publicationUrl) {
     const link = document.createElement("a");
-    link.href = publication.url;
+    link.href = publicationUrl;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = strings.scholarRecord;
+    link.textContent = publication.sourceUrl ? strings.publicationLink : strings.scholarRecord;
     article.append(link);
   }
 
   return article;
 };
 
-const renderPublications = (publications) => {
+const renderPublications = (publications, examples) => {
   const searchTerm = publicationSearch?.value.trim().toLowerCase() || "";
   const selectedYear = publicationYear?.value || "";
-  const candidates = searchTerm || selectedYear ? publications : publications.slice(0, 5);
+  const hasFilters = Boolean(searchTerm || selectedYear);
+  const candidates = hasFilters ? publications : examples;
   const filtered = candidates.filter((publication) => {
     const haystack = [
       publication.title,
@@ -157,7 +179,9 @@ const renderPublications = (publications) => {
   );
 
   if (publicationCount) {
-    publicationCount.textContent = strings.showing(filtered.length, publications.length, numberFormat);
+    publicationCount.textContent = hasFilters
+      ? strings.showing(filtered.length, publications.length, numberFormat)
+      : strings.selectedPublications;
   }
 };
 
@@ -171,7 +195,20 @@ const loadPublications = async () => {
     }
 
     const data = await response.json();
-    const publications = Array.isArray(data.publications) ? data.publications : [];
+    const records = Array.isArray(data.publications) ? data.publications : [];
+    const examplesById = new Map();
+    const publications = records.map((record) => {
+      const scholarId = new URLSearchParams(record.url?.split("?")[1]).get("citation_for_view");
+      const details = featuredPublicationDetails.get(scholarId);
+      if (!details) return record;
+
+      const publication = { ...record, ...details };
+      examplesById.set(scholarId, publication);
+      return publication;
+    });
+    const examples = [...featuredPublicationDetails.keys()]
+      .map((id) => examplesById.get(id))
+      .filter(Boolean);
     const years = [...new Set(publications.map((item) => item.year).filter(Boolean))]
       .sort((a, b) => b - a);
 
@@ -191,9 +228,9 @@ const loadPublications = async () => {
       publicationMeta.textContent = strings.source(data.fetchedAt);
     }
 
-    publicationSearch?.addEventListener("input", () => renderPublications(publications));
-    publicationYear?.addEventListener("change", () => renderPublications(publications));
-    renderPublications(publications);
+    publicationSearch?.addEventListener("input", () => renderPublications(publications, examples));
+    publicationYear?.addEventListener("change", () => renderPublications(publications, examples));
+    renderPublications(publications, examples);
   } catch (error) {
     if (publicationCount) {
       publicationCount.textContent = strings.loadError;
