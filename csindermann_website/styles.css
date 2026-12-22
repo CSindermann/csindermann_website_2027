@@ -282,13 +282,32 @@ a {
   margin: 0 auto;
 }
 
-.hero-photo {
+.portrait {
+  margin: 0;
+}
+
+.hero-portrait {
   width: 100%;
   max-width: 24rem;
-  height: auto;
   justify-self: end;
+}
+
+.hero-photo {
+  width: 100%;
+  height: auto;
   border: 3px solid var(--aqua-deep);
   border-radius: 8px;
+}
+
+.photo-credit {
+  margin-top: 0.4rem;
+  color: var(--gray-mid);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.section-dark .photo-credit {
+  color: rgba(var(--ivory-rgb), 0.9);
 }
 
 .hero-name {
@@ -831,6 +850,12 @@ h4 {
   margin: 0;
 }
 
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+}
+
 .privacy-header {
   position: static;
 }
@@ -945,7 +970,7 @@ h4 {
     grid-template-columns: 1fr;
   }
 
-  .hero-photo {
+  .hero-portrait {
     max-width: 20rem;
     justify-self: start;
   }

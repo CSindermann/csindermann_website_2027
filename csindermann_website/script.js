@@ -70,9 +70,20 @@ nav?.addEventListener("click", (event) => {
   }
 });
 
+try {
+  // Remove the language preference saved by earlier versions of the site.
+  localStorage.removeItem("preferredLanguage");
+} catch {
+  // The browser may block access to local storage.
+}
+
 document.querySelectorAll("[data-language-option]").forEach((link) => {
   link.addEventListener("click", () => {
-    localStorage.setItem("preferredLanguage", link.dataset.languageOption);
+    try {
+      sessionStorage.setItem("preferredLanguage", link.dataset.languageOption);
+    } catch {
+      // The language link still works when session storage is unavailable.
+    }
   });
 });
 

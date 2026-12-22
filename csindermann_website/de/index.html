@@ -63,14 +63,17 @@
               <a class="button button-primary" href="#speaker">Vorträge &amp; Medien</a>
             </div>
           </div>
-          <img
-            class="hero-photo"
-            src="../assets/cornelia-sindermann-startseite.webp"
-            alt="Porträt von Prof. Dr. Cornelia Sindermann"
-            width="1200"
-            height="1801"
-            fetchpriority="high"
-          >
+          <figure class="portrait hero-portrait">
+            <img
+              class="hero-photo"
+              src="../assets/cornelia-sindermann-startseite.webp"
+              alt="Porträt von Prof. Dr. Cornelia Sindermann"
+              width="1200"
+              height="1801"
+              fetchpriority="high"
+            >
+            <figcaption class="photo-credit">Foto: Elvira Eberhardt, Universität Ulm</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -83,15 +86,18 @@
             <p>Ich bin Professorin im Bereich der Psychologie an der Charlotte Fresenius Hochschule in Heidelberg und leite die Forschungsgruppe Computational Digital Psychology an der Universität Stuttgart. An der Universität Ulm habe ich in Psychologie promoviert und anschließend als Postdoktorandin geforscht.</p>
             <p>Heute untersuche ich, warum verschiedene Menschen dieselben Informationen online unterschiedlich bewerten und welche Auswirkungen dies auf ihre (politische) Meinungsbildung hat. Meine Forschung hierzu mache ich in Vorträgen einem breiteren Publikum zugänglich. Digitale Meinungsbildung interessiert mich auch deshalb, weil die Art, wie wir zu unseren Ansichten und Meinungen kommen, auch beeinflusst, wie wir über Meinungsverschiedenheiten diskutieren und demokratische Entscheidungen treffen.</p>
           </div>
-          <img
-            class="about-photo"
-            src="../assets/cornelia-sindermann-ueber-mich.webp"
-            alt="Porträt von Prof. Dr. Cornelia Sindermann"
-            width="1536"
-            height="1024"
-            loading="lazy"
-            decoding="async"
-          >
+          <figure class="portrait">
+            <img
+              class="about-photo"
+              src="../assets/cornelia-sindermann-ueber-mich.webp"
+              alt="Porträt von Prof. Dr. Cornelia Sindermann"
+              width="1536"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            >
+            <figcaption class="photo-credit">Foto: Elvira Eberhardt, Universität Ulm</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -335,7 +341,10 @@
 
     <footer class="site-footer">
       <p>Prof. Dr. Cornelia Sindermann</p>
-      <p><a href="datenschutz.html">Datenschutzerklärung</a></p>
+      <nav class="site-footer-links" aria-label="Rechtliche Informationen">
+        <a href="datenschutz.html">Datenschutzerklärung</a>
+        <a href="impressum.html">Impressum</a>
+      </nav>
     </footer>
     <script src="../script.js" data-publications-url="../data/publications.json" data-language="de"></script>
   </body>

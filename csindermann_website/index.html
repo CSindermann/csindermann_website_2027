@@ -11,7 +11,12 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <script>
       (function () {
-        var saved = localStorage.getItem('preferredLanguage');
+        var saved = null;
+        try {
+          saved = sessionStorage.getItem('preferredLanguage');
+        } catch {
+          // Fall back to the browser language when session storage is unavailable.
+        }
         var languages = navigator.languages || [navigator.language || ''];
         var target = saved === 'de' || saved === 'en'
           ? saved
