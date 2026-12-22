@@ -336,7 +336,7 @@ h1 {
 }
 
 h2 {
-  max-width: 21ch;
+  overflow-wrap: anywhere;
   margin-bottom: 0;
   font-size: clamp(1.9rem, 3.8vw, 3.8rem);
   font-weight: 650;
@@ -771,7 +771,7 @@ h4 {
 .email-link {
   display: inline-block;
   max-width: 100%;
-  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-size: clamp(1.2rem, 2.4vw, 1.9rem);
   overflow-wrap: anywhere;
 }
 
@@ -839,7 +839,6 @@ h4 {
 }
 
 .privacy-page h2 {
-  max-width: none;
   margin: 2rem 0 0.6rem;
   font-size: clamp(1.25rem, 2.4vw, 1.6rem);
 }
@@ -943,10 +942,6 @@ h4 {
   .hero-photo {
     max-width: 20rem;
     justify-self: start;
-  }
-
-  h2 {
-    max-width: none;
   }
 
   .research-cards,

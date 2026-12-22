@@ -5,10 +5,12 @@ const publicationDataUrl = siteScript?.dataset.publicationsUrl || "data/publicat
 const body = document.body;
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".site-nav");
+const header = document.querySelector("[data-header]");
 const navLinks = [...document.querySelectorAll(".site-nav a")];
 const sections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
+  .map((link) => document.querySelector(link.hash))
+  .filter(Boolean)
+  .reverse();
 
 const strings = {
   en: {
@@ -44,8 +46,25 @@ menuToggle?.addEventListener("click", () => {
   menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
 
+let activeHash = "";
+const setActiveLink = (hash) => {
+  if (activeHash === hash) return;
+  activeHash = hash;
+
+  navLinks.forEach((link) => {
+    const active = link.hash === hash;
+    link.classList.toggle("is-active", active);
+    if (active) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+};
+
 nav?.addEventListener("click", (event) => {
   if (event.target instanceof HTMLAnchorElement) {
+    setActiveLink(event.target.hash);
     body.classList.remove("nav-open");
     menuToggle?.setAttribute("aria-expanded", "false");
   }
@@ -57,29 +76,20 @@ document.querySelectorAll("[data-language-option]").forEach((link) => {
   });
 });
 
-const setActiveLink = (id) => {
-  navLinks.forEach((link) => {
-    link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
-  });
+const updateActiveLink = () => {
+  const readingPosition = (header?.offsetHeight ?? 0) + window.innerHeight * 0.15;
+  const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+  const section = atPageEnd
+    ? sections[0]
+    : sections.find((item) => item.getBoundingClientRect().top <= readingPosition);
+
+  setActiveLink(section ? `#${section.id}` : "");
 };
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    const visible = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-    if (visible?.target?.id) {
-      setActiveLink(visible.target.id);
-    }
-  },
-  {
-    rootMargin: "-30% 0px -55% 0px",
-    threshold: [0.08, 0.18, 0.32],
-  }
-);
-
-sections.forEach((section) => observer.observe(section));
+window.addEventListener("scroll", updateActiveLink, { passive: true });
+window.addEventListener("resize", updateActiveLink);
+window.addEventListener("load", updateActiveLink);
+updateActiveLink();
 
 const featuredPublicationDetails = new Map([
   ["ymA6CQMAAAAJ:eJXPG6dFmWUC", {

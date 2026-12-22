@@ -28,6 +28,25 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Version website assets
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          from pathlib import Path
+
+          version = os.environ["GITHUB_SHA"][:12]
+          site = Path("csindermann_website")
+          assets = ("styles.css", "script.js", "data/publications.json")
+
+          for language in ("de", "en"):
+              for page in (site / language).glob("*.html"):
+                  html = page.read_text(encoding="utf-8")
+                  for asset in assets:
+                      url = f"../{asset}"
+                      html = html.replace(f'{url}"', f'{url}?v={version}"')
+                  page.write_text(html, encoding="utf-8")
+          PYTHON
+
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
